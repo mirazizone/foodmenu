@@ -1,0 +1,298 @@
+:root{
+    --gold:#f5c16c;
+    --dark:#1f1a17;
+    --glass:rgba(0,0,0,0.55);
+}
+
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color:#fff;
+    background-image: url(medback.png);
+    padding-top: 100px;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:-1;
+}
+.logomenu{
+    border-radius: 50%;
+    max-width: 120px;
+    margin-top: 10px;
+}
+/* HEADER */
+header{
+    text-align:center;
+    margin-top: -100px;
+    background-color: rgba(222, 184, 135, 0.8); /* Och yog‘och rang va shaffoflik */
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    backdrop-filter: blur(5px); /* Fon biroz blur bo‘lsin */
+    z-index: 1000;
+    padding-bottom: 20px;
+    border-bottom-left-radius:100px;
+    border-bottom-right-radius:100px;
+}
+header h1{
+    margin:0;
+    font-size:32px;
+    color:var(--gold);
+}
+header p{
+    margin:5px 0;
+    opacity:.9;
+}
+
+/* CART */
+.cart-bar{
+    position:sticky;
+    top:0;
+    padding:14px 18px;
+   
+    justify-content:space-between;
+    align-items:center;
+    z-index:100;
+}
+.cart-bar button{
+    background:var(--gold);
+    border:none;
+    padding:10px 18px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top: 20px;
+   
+}
+.cart-bar span{
+    font-size: 30px;
+}
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin:15px;
+}
+nav button{
+    background:rgba(255,255,255,0.15);
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.2);
+    padding:10px 16px;
+    border-radius:20px;
+    backdrop-filter:blur(5px);
+}
+
+/* MENU */
+.menu{
+    display:none;
+    max-width:650px;
+    margin:auto;
+    padding:10px;
+}
+.menu.active{display:block;}
+
+.menu h2{
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+ul{list-style:none;padding:0;}
+
+li{
+    background:var(--glass);
+    margin-bottom:10px;
+    padding:14px;
+    border-radius:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(6px);
+    align-items: center;
+}
+li span{
+    opacity:.9;
+    margin-right:10px;
+    align-items: center;
+}
+
+li button{
+    background:var(--gold);
+    border:none;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    font-size:20px;
+    cursor:pointer;
+    align-items: center;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:#fff;
+    color:#000;
+    width:90%;
+    max-width:420px;
+    padding:20px;
+    border-radius:20px;
+}
+
+#orderList div{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+
+#orderList button{
+    background:crimson;
+    border:none;
+    color:#fff;
+    border-radius:5px;
+}
+
+.total{
+    font-size:18px;
+    margin:10px 0;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+}
+
+.actions button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+}
+
+.confirm{background:var(--gold);}
+.waiter{background:#333;color:#fff;}
+.close{background:#bbb;}
+
+
+
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 24px;
+        margin-right: 10px;
+    }
+
+    header p {
+        font-size: 13px;
+        margin-right: 10px;
+    }
+    header{
+        padding-bottom: 20px;
+    }
+    .cart-bar {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        text-align: center;
+    }
+    .logomenu{
+        max-width: 70px;
+    }
+    .cart-bar button {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px;
+    }
+   
+    nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 10px;
+    }
+
+    nav button {
+        flex: 1 1 45%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    main {
+        padding: 0 8px;
+    }
+
+    .menu h2 {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    li span {
+        font-size: 14px;
+    }
+
+    li button {
+        align-self: flex-end;
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    /* MODAL */
+    .modal-content {
+        padding: 15px;
+        border-radius: 16px;
+        margin-top: 290px;
+    }
+
+    #orderList div {
+        font-size: 14px;
+    }
+
+    .total {
+        font-size: 16px;
+    }
+
+    input {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<header>
+    <div>
+        <img src="menulogo.jpg" alt="" class="logomenu">
+    </div>
+    <div>
+        <h1>🍽 QR Menu</h1>
+        <p>Restoran | Cafe | Choyxona</p>
+    </div>
+    <div>
+
+    </div>
+</header>
+
+<div class="cart-bar" align="center">
+    <div>🛒 <span id="count">0</span><span> ta | </span><span id="total">0</span> so‘m</div>
+    <button onclick="openModal()">Buyurtma</button>
+</div>
+
+<nav>
+    <button onclick="showMenu('ichimliklar')">🥤 Ichimliklar</button>
+    <button onclick="showMenu('fastfood')">🍔 Fast Food</button>
+    <button onclick="showMenu('milliy')">🍲 Milliy taomlar</button>
+    <button onclick="showMenu('salatlar')">🥗 Salatlar</button>
+</nav>
+
+<main>
+
+<!-- ICHIMLIKLAR -->
+<section id="ichimliklar" class="menu active">
+<h2>🥤 Ichimliklar</h2>
+<ul>
+<li>Coca-Cola <span class="narx">10 000</span><button onclick="addItem('Coca-Cola',10000)">+</button></li>
+<li>Fanta <span class="narx">10 000</span><button onclick="addItem('Fanta',10000)">+</button></li>
+<li>Sprite <span class="narx">10 000</span><button onclick="addItem('Sprite',10000)">+</button></li>
+<li>Pepsi <span class="narx">10 000</span><button onclick="addItem('Pepsi',10000)">+</button></li>
+<li>Choy (qora) <span class="narx">5 000</span><button onclick="addItem('Choy (qora)',5000)">+</button></li>
+<li>Choy (ko‘k) <span class="narx">5 000</span><button onclick="addItem('Choy (ko‘k)',5000)">+</button></li>
+<li>Limonli choy <span class="narx">7 000</span><button onclick="addItem('Limonli choy',7000)">+</button></li>
+<li>Sharbat (olma) <span class="narx">12 000</span><button onclick="addItem('Sharbat (olma)',12000)">+</button></li>
+<li>Sharbat (shaftoli) <span class="narx">12 000</span><button onclick="addItem('Sharbat (shaftoli)',12000)">+</button></li>
+<li>Mineral suv <span class="narx">6 000</span><button onclick="addItem('Mineral suv',6000)">+</button></li>
+</ul>
+</section>
+
+<!-- FAST FOOD -->
+<section id="fastfood" class="menu">
+<h2>🍔 Fast Food</h2>
+<ul>
+<li>Burger <span class="narx">30 000</span><button onclick="addItem('Burger',30000)">+</button></li>
+<li>Cheeseburger <span class="narx">32 000</span><button onclick="addItem('Cheeseburger',32000)">+</button></li>
+<li>Double burger <span class="narx">38 000</span><button onclick="addItem('Double burger',38000)">+</button></li>
+<li>Hot-dog <span class="narx">20 000</span><button onclick="addItem('Hot-dog',20000)">+</button></li>
+<li>Lavash <span class="narx">28 000</span><button onclick="addItem('Lavash',28000)">+</button></li>
+<li>Tovuq lavash <span class="narx">26 000</span><button onclick="addItem('Tovuq lavash',26000)">+</button></li>
+<li>Donar <span class="narx">27 000</span><button onclick="addItem('Donar',27000)">+</button></li>
+<li>Fri kartoshka <span class="narx">15 000</span><button onclick="addItem('Fri kartoshka',15000)">+</button></li>
+<li>Naggets <span class="narx">22 000</span><button onclick="addItem('Naggets',22000)">+</button></li>
+<li>Sandwich <span class="narx">24 000</span><button onclick="addItem('Sandwich',24000)">+</button></li>
+</ul>
+</section>
+
+<!-- MILLIY -->
+<section id="milliy" class="menu">
+<h2>🍲 Milliy taomlar</h2>
+<ul>
+<li>Osh <span class="narx">35 000</span><button onclick="addItem('Osh',35000)">+</button></li>
+<li>Osh (to‘yona) <span class="narx">40 000</span><button onclick="addItem('Osh (to‘yona)',40000)">+</button></li>
+<li>Manti <span class="narx">30 000</span><button onclick="addItem('Manti',30000)">+</button></li>
+<li>Qovurdoq <span class="narx">33 000</span><button onclick="addItem('Qovurdoq',33000)">+</button></li>
+<li>Lag‘mon <span class="narx">32 000</span><button onclick="addItem('Lag‘mon',32000)">+</button></li>
+<li>Norin <span class="narx">36 000</span><button onclick="addItem('Norin',36000)">+</button></li>
+<li>Shurva <span class="narx">28 000</span><button onclick="addItem('Shurva',28000)">+</button></li>
+<li>Dimlama <span class="narx">31 000</span><button onclick="addItem('Dimlama',31000)">+</button></li>
+<li>Chuchvara <span class="narx">29 000</span><button onclick="addItem('Chuchvara',29000)">+</button></li>
+<li>Kabob (mol) <span class="narx">34 000</span><button onclick="addItem('Kabob (mol)',34000)">+</button></li>
+</ul>
+</section>
+
+<!-- SALATLAR -->
+<section id="salatlar" class="menu">
+<h2>🥗 Salatlar</h2>
+<ul>
+<li>Olivye <span class="narx">18 000</span><button onclick="addItem('Olivye',18000)">+</button></li>
+<li>Achchiq-chuchuk <span class="narx">15 000</span><button onclick="addItem('Achchiq-chuchuk',15000)">+</button></li>
+<li>Sezar <span class="narx">22 000</span><button onclick="addItem('Sezar',22000)">+</button></li>
+<li>Grecheskiy <span class="narx">20 000</span><button onclick="addItem('Grecheskiy',20000)">+</button></li>
+<li>Vitaminli salat <span class="narx">14 000</span><button onclick="addItem('Vitaminli salat',14000)">+</button></li>
+<li>Kaprize <span class="narx">24 000</span><button onclick="addItem('Kaprize',24000)">+</button></li>
+<li>Fransuzcha salat <span class="narx">19 000</span><button onclick="addItem('Fransuzcha salat',19000)">+</button></li>
+<li>Bodring-pomidor <span class="narx">13 000</span><button onclick="addItem('Bodring-pomidor',13000)">+</button></li>
+<li>Tovuqli salat <span class="narx">21 000</span><button onclick="addItem('Tovuqli salat',21000)">+</button></li>
+<li>Tuna salati <span class="narx">26 000</span><button onclick="addItem('Tuna salati',26000)">+</button></li>
+</ul>
+</section>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>🧾 Buyurtma</h3>
+        <div id="orderList"></div>
+        <p class="total">Jami: <span id="modalTotal">0</span> so‘m</p>
+        <input type="number" id="table" placeholder="Stol raqami">
+        <div class="actions">
+            <button class="confirm" onclick="confirmOrder()">Tasdiqlash</button>
+            <button class="waiter" onclick="callWaiter()">Ofitsiant</button>
+            <button class="close" onclick="closeModal()">Yopish</button>
+        </div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
